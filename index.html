@@ -6,454 +6,439 @@
   <title>Quiz: Władcy Polski</title>
   <style>
     :root {
-      --bg1: #0f172a;
-      --bg2: #111827;
-      --card: rgba(255, 255, 255, 0.08);
-      --card-strong: rgba(255, 255, 255, 0.12);
-      --text: #e5e7eb;
-      --muted: #94a3b8;
+      --bg1: #08111f;
+      --bg2: #0f172a;
+      --bg3: #111827;
+      --card: rgba(255, 255, 255, 0.07);
+      --card-hover: rgba(255, 255, 255, 0.10);
+      --card-strong: rgba(255, 255, 255, 0.14);
+      --text: #eef2ff;
+      --muted: #a5b4fc;
+      --muted-2: #94a3b8;
       --line: rgba(255, 255, 255, 0.12);
-      --accent: #7c3aed;
-      --accent2: #06b6d4;
+      --accent: #8b5cf6;
+      --accent2: #22d3ee;
       --good: #22c55e;
       --bad: #ef4444;
+      --warn: #f59e0b;
       --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
-      --radius: 22px;
+      --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.24);
+      --radius: 24px;
+      --radius-sm: 16px;
     }
 
     * { box-sizing: border-box; }
-    html, body { height: 100%; }
+    html, body { min-height: 100%; }
     body {
       margin: 0;
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at top left, rgba(124, 58, 237, 0.28), transparent 32%),
-        radial-gradient(circle at top right, rgba(6, 182, 212, 0.22), transparent 30%),
-        linear-gradient(135deg, var(--bg1), var(--bg2));
+        radial-gradient(circle at 10% 10%, rgba(139, 92, 246, 0.30), transparent 28%),
+        radial-gradient(circle at 90% 0%, rgba(34, 211, 238, 0.20), transparent 26%),
+        radial-gradient(circle at 50% 100%, rgba(99, 102, 241, 0.16), transparent 24%),
+        linear-gradient(135deg, var(--bg1), var(--bg2) 55%, var(--bg3));
       overflow-x: hidden;
     }
 
     .wrap {
-      max-width: 1180px;
+      width: min(1240px, calc(100% - 24px));
       margin: 0 auto;
-      padding: 28px 18px 40px;
+      padding: 28px 0 40px;
     }
 
     .hero {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 18px;
-      align-items: stretch;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.05));
+      backdrop-filter: blur(18px);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      padding: 28px;
       margin-bottom: 18px;
     }
 
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
-
-    .hero-main {
-      padding: 26px;
-      position: relative;
-      overflow: hidden;
-      animation: rise 0.7s ease both;
-    }
-
-    .hero-main::before {
+    .hero::before,
+    .hero::after {
       content: "";
       position: absolute;
-      inset: -2px;
-      background: linear-gradient(120deg, rgba(124, 58, 237, 0.2), rgba(6, 182, 212, 0.18), transparent 65%);
-      filter: blur(20px);
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      filter: blur(30px);
+      opacity: 0.22;
       pointer-events: none;
     }
 
-    .hero-main > * { position: relative; z-index: 1; }
+    .hero::before { top: -120px; right: -70px; background: var(--accent2); }
+    .hero::after { bottom: -140px; left: -70px; background: var(--accent); }
+
+    .hero-top {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 20px;
+      align-items: end;
+    }
 
     .eyebrow {
       display: inline-flex;
-      gap: 8px;
       align-items: center;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--muted);
+      gap: 10px;
       font-size: 13px;
-      margin-bottom: 16px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent2);
+      box-shadow: 0 0 20px rgba(34,211,238,0.7);
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(30px, 4vw, 52px);
-      line-height: 1.04;
-      letter-spacing: -0.03em;
+      font-size: clamp(30px, 4vw, 54px);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
     }
 
-    .subtitle {
+    .lead {
       margin: 14px 0 0;
-      color: #cbd5e1;
-      max-width: 70ch;
-      font-size: 15px;
+      max-width: 58ch;
+      color: #dbeafe;
       line-height: 1.6;
+      font-size: 15px;
     }
 
-    .hero-side {
-      padding: 18px;
+    .hero-stats {
       display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      align-content: start;
-      animation: rise 0.7s ease 0.05s both;
-    }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      position: relative;
+      z-index: 1;
     }
 
     .stat {
+      border: 1px solid var(--line);
+      background: rgba(15, 23, 42, 0.42);
+      border-radius: 20px;
       padding: 16px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow-soft);
     }
 
-    .stat .label { color: var(--muted); font-size: 12px; }
-    .stat .value { margin-top: 6px; font-size: 24px; font-weight: 700; }
+    .stat .label {
+      display: block;
+      color: var(--muted-2);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .stat .value {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
 
     .controls {
       display: grid;
       grid-template-columns: 1fr auto auto;
       gap: 12px;
-      margin: 18px 0 14px;
-      align-items: center;
+      margin: 18px 0 16px;
     }
 
-    .search,
-    .btn {
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      border-radius: 16px;
-      outline: none;
+    .panel {
+      padding: 14px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-soft);
     }
 
     .search {
       width: 100%;
-      padding: 14px 16px;
-      font-size: 14px;
-      transition: border-color .2s ease, transform .2s ease, background .2s ease;
+      border: 1px solid rgba(255,255,255,0.12);
+      outline: none;
+      color: var(--text);
+      background: rgba(8, 15, 30, 0.58);
+      border-radius: 18px;
+      padding: 15px 18px;
+      font-size: 15px;
+      transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
     }
-
     .search:focus {
-      border-color: rgba(124, 58, 237, 0.7);
-      background: rgba(255, 255, 255, 0.085);
+      border-color: rgba(34, 211, 238, 0.55);
+      box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.10);
       transform: translateY(-1px);
     }
 
     .btn {
-      padding: 14px 16px;
-      font-weight: 600;
+      border: 1px solid transparent;
+      border-radius: 18px;
+      padding: 14px 18px;
+      font-weight: 700;
+      font-size: 14px;
       cursor: pointer;
-      transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
-      user-select: none;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
       white-space: nowrap;
     }
-
     .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      border-color: transparent;
-      box-shadow: 0 12px 30px rgba(124, 58, 237, 0.25);
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      color: white;
+      box-shadow: 0 12px 30px rgba(139, 92, 246, 0.25);
     }
-    .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+    .btn-secondary {
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      border-color: rgba(255,255,255,0.14);
+    }
+    .btn-secondary:hover, .btn-secondary:focus-visible { background: rgba(255,255,255,0.12); }
 
     .progress-wrap {
-      display: grid;
-      gap: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: 16px 16px 14px;
       margin-bottom: 18px;
+      box-shadow: var(--shadow-soft);
     }
-
     .progress-top {
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      color: var(--muted);
-      font-size: 13px;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: #e2e8f0;
     }
-
     .progress {
       width: 100%;
-      height: 12px;
-      background: rgba(255, 255, 255, 0.08);
+      height: 14px;
+      background: rgba(255,255,255,0.08);
       border-radius: 999px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,.25);
+    }
+    .bar {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent), #4f46e5);
+      transition: width .22s ease;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.25);
     }
 
-    .bar {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      transition: width .35s ease;
-    }
+    #quiz { display: grid; gap: 16px; }
 
     .section {
-      margin-top: 18px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 18px;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-soft);
     }
 
     .section-title {
       display: flex;
       justify-content: space-between;
-      align-items: end;
+      align-items: center;
       gap: 12px;
-      margin: 0 0 10px;
-      padding: 0 4px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.10);
     }
-
     .section-title h2 {
       margin: 0;
       font-size: 20px;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
     }
-
     .section-title span {
-      color: var(--muted);
+      color: var(--muted-2);
       font-size: 13px;
+      white-space: nowrap;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 14px;
     }
 
     .card {
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.05));
+      border-radius: 22px;
       padding: 16px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
-      transition: transform .2s ease, border-color .2s ease, background .2s ease, opacity .2s ease;
-      animation: pop .35s ease both;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, opacity .2s ease;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
     }
-
     .card:hover {
       transform: translateY(-2px);
-      border-color: rgba(124, 58, 237, 0.35);
-      background: rgba(255, 255, 255, 0.095);
+      border-color: rgba(34,211,238,0.30);
+      box-shadow: 0 18px 30px rgba(0,0,0,0.25);
+      background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.06));
     }
+    .card.hidden { display: none; }
+    .card.fade-out { opacity: 0.45; }
 
     .meta {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      align-items: flex-start;
+      gap: 10px;
       margin-bottom: 10px;
-      color: var(--muted);
-      font-size: 12px;
     }
 
     .dynasty {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      max-width: 100%;
+      color: #f8fafc;
+      font-size: 15px;
+      line-height: 1.2;
     }
-
-    .dynasty strong {
-      color: var(--text);
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .dynasty strong { display: block; }
 
     .king-badge {
-      font-size: 12px;
-      padding: 5px 9px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.12);
-      color: #bbf7d0;
-      border: 1px solid rgba(34, 197, 94, 0.22);
       flex: 0 0 auto;
-    }
-
-    .card .date {
-      font-size: 18px;
+      border: 1px solid rgba(34,211,238,0.18);
+      background: rgba(34,211,238,0.10);
+      color: #bfdbfe;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
       font-weight: 700;
-      margin: 0 0 12px;
-      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
-    .answer-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-      align-items: center;
+    .date {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      color: #fff;
     }
+
+    .answer-row { margin-bottom: 10px; }
 
     .answer {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(15, 23, 42, 0.44);
-      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.12);
       outline: none;
-      font-size: 14px;
-      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+      color: var(--text);
+      background: rgba(8, 15, 30, 0.65);
+      border-radius: 16px;
+      padding: 13px 14px;
+      font-size: 15px;
+      transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
     }
-
     .answer:focus {
-      border-color: rgba(6, 182, 212, 0.75);
-      background: rgba(15, 23, 42, 0.6);
+      border-color: rgba(139, 92, 246, 0.58);
+      box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.12);
       transform: translateY(-1px);
     }
 
-    .mini-btn {
-      padding: 12px 12px;
-      border-radius: 14px;
-      cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
-      transition: transform .18s ease, background .18s ease;
-    }
-    .mini-btn:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.09); }
-
     .feedback {
       min-height: 20px;
-      margin-top: 10px;
       font-size: 13px;
-      color: var(--muted);
+      font-weight: 700;
+      color: var(--muted-2);
     }
-    .feedback.good { color: #86efac; }
-    .feedback.bad { color: #fca5a5; }
+    .feedback.good { color: var(--good); }
+    .feedback.bad { color: var(--bad); }
 
     .summary {
       margin-top: 18px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
       padding: 18px;
-      border-radius: var(--radius);
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: var(--shadow);
-      display: grid;
-      gap: 14px;
-      animation: rise .45s ease both;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.05));
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-soft);
     }
-
     .summary-line {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
+      align-items: end;
       flex-wrap: wrap;
-      color: var(--muted);
+      margin-bottom: 12px;
     }
-
-    .score {
-      font-size: 30px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text);
-    }
-
-    .toggle-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .pill {
-      padding: 10px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      color: var(--muted);
-      font-size: 13px;
-      user-select: none;
-    }
-
     .hint {
-      color: var(--muted);
+      color: var(--muted-2);
       font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .score {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+    }
+    #summaryText {
+      margin: 0;
+      color: #dbeafe;
+      line-height: 1.55;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      color: var(--muted-2);
+      font-size: 12px;
       line-height: 1.5;
     }
 
-    .hidden { display: none !important; }
-    .fade-out { opacity: 0.35; transform: scale(0.985); }
-
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes pop {
-      from { opacity: 0; transform: translateY(10px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
     @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; }
+      .hero-top { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
       .controls { grid-template-columns: 1fr; }
-      .stat-grid { grid-template-columns: 1fr 1fr; }
+      .btn { width: 100%; }
     }
-
     @media (max-width: 640px) {
-      .wrap { padding: 16px 12px 30px; }
-      .hero-main, .hero-side, .summary { padding: 16px; }
+      .wrap { width: min(100% - 16px, 1240px); padding-top: 14px; }
+      .hero { padding: 20px; border-radius: 24px; }
+      .hero-stats { grid-template-columns: 1fr; }
+      .section { padding: 14px; border-radius: 22px; }
       .grid { grid-template-columns: 1fr; }
-      .stat-grid { grid-template-columns: 1fr; }
-      .answer-row { grid-template-columns: 1fr; }
+      .progress-top, .summary-line { align-items: flex-start; flex-direction: column; }
+      .score { font-size: 24px; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="hero">
-      <section class="panel hero-main">
-        <div class="eyebrow">Quiz historyczny • Polska • wszystkie władcy z listy</div>
-        <h1>Wpisz władcę dla podanych dat</h1>
-        <p class="subtitle">
-          Ładny interfejs, podział na dynastie, szybkie sprawdzanie i wynik na żywo. Wpisuj bez polskich znaków albo z nimi — obie wersje przejdą.
-        </p>
-      </section>
-
-      <aside class="panel hero-side">
-        <div class="stat-grid">
-          <div class="stat">
-            <div class="label">Pola</div>
-            <div class="value" id="statTotal">34</div>
-          </div>
-          <div class="stat">
-            <div class="label">Uzupełnione</div>
-            <div class="value" id="statFilled">0</div>
-          </div>
-          <div class="stat">
-            <div class="label">Wynik</div>
-            <div class="value" id="statScore">0/34</div>
-          </div>
-          <div class="stat">
-            <div class="label">Dokładność</div>
-            <div class="value" id="statPct">0%</div>
-          </div>
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">Quiz historyczny</div>
+          <h1>Władcy Polski</h1>
+          <p class="lead">
+            Wpisuj odpowiedzi bez spiny: działa z caps lockiem, bez polskich znaków, z literówkami i z dodatkowymi numerami rzymskimi.
+            Interfejs ma wyglądać lepiej, a nie jak stary zeszyt po przejściach.
+          </p>
         </div>
-      </aside>
-    </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="label">Wszystkich pozycji</span><div class="value" id="statTotal">34</div></div>
+          <div class="stat"><span class="label">Uzupełnione</span><div class="value" id="statFilled">0</div></div>
+          <div class="stat"><span class="label">Trafione</span><div class="value" id="statScore">0/34</div></div>
+        </div>
+      </div>
+    </header>
 
-    <div class="controls panel" style="padding: 14px;">
+    <div class="controls panel">
       <input id="search" class="search" type="text" placeholder="Szukaj po dynastii, dacie albo imieniu..." aria-label="Szukaj w quizie" />
       <button class="btn btn-secondary" type="button" id="btnCheck">Sprawdź wszystko</button>
       <button class="btn btn-primary" type="button" id="btnReset">Wyczyść</button>
@@ -480,7 +465,10 @@
           <div class="score" style="font-size: 18px;" id="bestHint">—</div>
         </div>
       </div>
-      <div class="hint" id="summaryText">Wpisz odpowiedzi i kliknij „Sprawdź wszystko”. Każda karta pokaże wynik od razu.</div>
+      <div class="hint" id="summaryText">Wpisz odpowiedzi i kliknij „Sprawdź wszystko”. Poprawna odpowiedź ukaże się po sprawdzeniu.</div>
+      <div class="footer-note">
+        Akceptowane są odpowiedzi z małych i dużych liter, bez polskich znaków, z dodatkową spacją, z numerami rzymskimi lub arabskimi oraz z drobnymi literówkami.
+      </div>
     </div>
   </div>
 
@@ -488,26 +476,26 @@
     const rulers = [
       { dynasty: 'Piastowie', dates: 'ok. 960–992', answer: 'Mieszko I', king: false },
       { dynasty: 'Piastowie', dates: '992–1025', answer: 'Bolesław Chrobry', king: true },
-      { dynasty: 'Piastowie', dates: '1025–1031', answer: 'Mieszko II Lambert', king: true },
+      { dynasty: 'Piastowie', dates: '1025–1031', answer: 'Mieszko II', king: true },
       { dynasty: 'Piastowie', dates: '1031–1032', answer: 'Bezprym', king: false },
-      { dynasty: 'Piastowie', dates: '1032–1034', answer: 'Mieszko II Lambert', king: true },
+      { dynasty: 'Piastowie', dates: '1032–1034', answer: 'Mieszko II', king: true },
       { dynasty: 'Piastowie', dates: '1034–1058', answer: 'Kazimierz Odnowiciel', king: false },
       { dynasty: 'Piastowie', dates: '1058–1079', answer: 'Bolesław Szczodry', king: true },
       { dynasty: 'Piastowie', dates: '1079–1102', answer: 'Władysław Herman', king: false },
       { dynasty: 'Piastowie', dates: '1102–1138', answer: 'Bolesław Krzywousty', king: false },
       { dynasty: 'Piastowie', dates: '1306–1333', answer: 'Władysław Łokietek', king: true },
-      { dynasty: 'Piastowie', dates: '1333–1370', answer: 'Kazimierz Wielki', king: true },
+      { dynasty: 'Piastowie', dates: '1333–1370', answer: 'Kazimierz III Wielki', king: true },
 
       { dynasty: 'Andegawenowie', dates: '1370–1382', answer: 'Ludwik Węgierski', king: true },
       { dynasty: 'Andegawenowie', dates: '1384–1399', answer: 'Jadwiga Andegaweńska', king: true },
 
-      { dynasty: 'Jagiellonowie', dates: '1386–1434', answer: 'Władysław Jagiełło', king: true },
-      { dynasty: 'Jagiellonowie', dates: '1434–1444', answer: 'Władysław Warneńczyk', king: true },
-      { dynasty: 'Jagiellonowie', dates: '1447–1492', answer: 'Kazimierz Jagiellończyk', king: true },
-      { dynasty: 'Jagiellonowie', dates: '1492–1501', answer: 'Jan Olbracht', king: true },
+      { dynasty: 'Jagiellonowie', dates: '1386–1434', answer: 'Władysław II Jagiełło', king: true },
+      { dynasty: 'Jagiellonowie', dates: '1434–1444', answer: 'Władysław III Warneńczyk', king: true },
+      { dynasty: 'Jagiellonowie', dates: '1447–1492', answer: 'Kazimierz IV Jagiellończyk', king: true },
+      { dynasty: 'Jagiellonowie', dates: '1492–1501', answer: 'Jan I Olbracht', king: true },
       { dynasty: 'Jagiellonowie', dates: '1501–1506', answer: 'Aleksander Jagiellończyk', king: true },
-      { dynasty: 'Jagiellonowie', dates: '1506–1548', answer: 'Zygmunt Stary', king: true },
-      { dynasty: 'Jagiellonowie', dates: '1548–1572', answer: 'Zygmunt August', king: true },
+      { dynasty: 'Jagiellonowie', dates: '1506–1548', answer: 'Zygmunt I Stary', king: true },
+      { dynasty: 'Jagiellonowie', dates: '1548–1572', answer: 'Zygmunt II August', king: true },
 
       { dynasty: 'Królowie elekcyjni', dates: '1573–1575', answer: 'Henryk Walezy', king: true },
       { dynasty: 'Królowie elekcyjni', dates: '1575–1586', answer: 'Anna Jagiellonka', king: true },
@@ -518,20 +506,12 @@
       { dynasty: 'Królowie elekcyjni', dates: '1669–1673', answer: 'Michał Korybut Wiśniowiecki', king: true },
       { dynasty: 'Królowie elekcyjni', dates: '1674–1696', answer: 'Jan III Sobieski', king: true },
       { dynasty: 'Królowie elekcyjni', dates: '1697–1704', answer: 'August II Mocny', king: true },
-      { dynasty: 'Królowie elekcyjni', dates: '1704–1709', answer: 'Stanisław Leszczyński', king: true },
+      { dynasty: 'Królowie elekcyjni', dates: '1704–1709', answer: 'Stanisław I Leszczyński', king: true },
       { dynasty: 'Królowie elekcyjni', dates: '1709–1733', answer: 'August II Mocny', king: true },
-      { dynasty: 'Królowie elekcyjni', dates: '1733–1736', answer: 'Stanisław Leszczyński', king: true },
+      { dynasty: 'Królowie elekcyjni', dates: '1733–1736', answer: 'Stanisław I Leszczyński', king: true },
       { dynasty: 'Królowie elekcyjni', dates: '1733–1763', answer: 'August III Sas', king: true },
       { dynasty: 'Królowie elekcyjni', dates: '1764–1795', answer: 'Stanisław August Poniatowski', king: true }
     ];
-
-    const normalize = (s) =>
-      s.toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9\s-]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
 
     const quiz = document.getElementById('quiz');
     const search = document.getElementById('search');
@@ -541,20 +521,79 @@
     const statTotal = document.getElementById('statTotal');
     const statFilled = document.getElementById('statFilled');
     const statScore = document.getElementById('statScore');
-    const statPct = document.getElementById('statPct');
     const finalScore = document.getElementById('finalScore');
     const bestHint = document.getElementById('bestHint');
     const summaryText = document.getElementById('summaryText');
 
     const sections = [...new Set(rulers.map(r => r.dynasty))];
 
-    function sectionLabel(dynasty) {
-      return dynasty;
+    function normalize(s) {
+      return String(s ?? '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/\b[ivxlcdm]+\b/g, ' ')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
     }
+
+    function tokenize(s) {
+      return normalize(s).split(' ').filter(Boolean);
+    }
+
+    function levenshtein(a, b) {
+      a = normalize(a);
+      b = normalize(b);
+      if (a === b) return 0;
+      if (!a.length) return b.length;
+      if (!b.length) return a.length;
+
+      const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+      for (let j = 1; j <= b.length + 1; j++) dp[0][j] = j - 1;
+
+      for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(
+            dp[i - 1][j] + 1,
+            dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + cost
+          );
+        }
+      }
+      return dp[a.length][b.length];
+    }
+
+    function similarity(a, b) {
+      const A = normalize(a);
+      const B = normalize(b);
+      if (!A || !B) return 0;
+      const dist = levenshtein(A, B);
+      return 1 - dist / Math.max(A.length, B.length);
+    }
+
+    function isCorrect(user, expected) {
+      const u = normalize(user);
+      const e = normalize(expected);
+      if (!u || !e) return false;
+      if (u === e) return true;
+      if (e.includes(u) || u.includes(e)) return true;
+
+      const uTokens = tokenize(user);
+      const eTokens = tokenize(expected);
+      const allTokensMatch = eTokens.every(et => uTokens.includes(et) || et.length <= 2);
+      if (allTokensMatch && uTokens.length >= Math.max(1, eTokens.length - 1)) return true;
+
+      const sim = similarity(u, e);
+      return sim >= 0.78;
+    }
+
+    function sectionLabel(dynasty) { return dynasty; }
 
     function render() {
       quiz.innerHTML = '';
-      sections.forEach((dynasty) => {
+      sections.forEach(dynasty => {
         const items = rulers.filter(r => r.dynasty === dynasty);
         const section = document.createElement('section');
         section.className = 'section';
@@ -565,20 +604,19 @@
             <span>${items.length} pozycji</span>
           </div>
           <div class="grid">
-            ${items.map((r, idx) => {
-              const globalIndex = rulers.indexOf(r);
+            ${items.map(r => {
+              const idx = rulers.indexOf(r);
               return `
-                <article class="card" data-card="${globalIndex}" data-search="${normalize(`${r.dynasty} ${r.dates} ${r.answer}`)}">
+                <article class="card" data-card="${idx}" data-search="${normalize(`${r.dynasty} ${r.dates} ${r.answer}`)}">
                   <div class="meta">
                     <div class="dynasty"><strong>${r.dynasty}</strong></div>
                     ${r.king ? '<div class="king-badge">król</div>' : '<div class="king-badge" style="background: rgba(255,255,255,.08); color:#d1d5db; border-color: rgba(255,255,255,.12);">władca</div>'}
                   </div>
                   <div class="date">${r.dates}</div>
                   <div class="answer-row">
-                    <input class="answer" type="text" autocomplete="off" spellcheck="false" placeholder="Wpisz imię i przydomek" data-answer="${r.answer}" data-index="${globalIndex}" />
-                    <button class="mini-btn" type="button" onclick="checkOne(${globalIndex})">OK</button>
+                    <input class="answer" type="text" autocomplete="off" spellcheck="false" placeholder="Wpisz imię i przydomek" data-answer="${r.answer}" data-index="${idx}" />
                   </div>
-                  <div class="feedback" id="fb-${globalIndex}"> </div>
+                  <div class="feedback" id="fb-${idx}"> </div>
                 </article>
               `;
             }).join('')}
@@ -594,12 +632,13 @@
       document.querySelectorAll('.answer').forEach(input => {
         input.addEventListener('input', () => {
           updateStats();
-          const idx = Number(input.dataset.index);
-          const fb = document.getElementById(`fb-${idx}`);
+          const fb = document.getElementById(`fb-${input.dataset.index}`);
           fb.textContent = '';
           fb.className = 'feedback';
+          input.style.borderColor = '';
+          input.style.boxShadow = '';
         });
-        input.addEventListener('keydown', (e) => {
+        input.addEventListener('keydown', e => {
           if (e.key === 'Enter') {
             e.preventDefault();
             checkOne(Number(input.dataset.index));
@@ -611,24 +650,21 @@
     function updateStats() {
       const inputs = [...document.querySelectorAll('.answer')];
       const filled = inputs.filter(i => i.value.trim().length > 0).length;
+      const score = inputs.filter(i => isCorrect(i.value, i.dataset.answer)).length;
+
       statTotal.textContent = rulers.length;
       statFilled.textContent = filled;
+      statScore.textContent = `${score}/${rulers.length}`;
       progressLabel.textContent = `Wypełnione: ${filled}/${rulers.length}`;
       bar.style.width = `${Math.round((filled / rulers.length) * 100)}%`;
-      const score = inputs.filter((i) => isCorrect(i.value, i.dataset.answer)).length;
-      statScore.textContent = `${score}/${rulers.length}`;
-      statPct.textContent = `${Math.round((score / rulers.length) * 100)}%`;
       finalScore.textContent = `${score}/${rulers.length}`;
       statusLabel.textContent = filled === rulers.length ? 'Możesz sprawdzić wynik' : 'Wpisuj dalej';
-      const best = inputs.find(i => i.value.trim() && !isCorrect(i.value, i.dataset.answer));
-      bestHint.textContent = best ? `Błąd przy ${rulers[Number(best.dataset.index)].dates}` : 'Brak błędów';
+
+      const firstMistake = inputs.find(i => i.value.trim() && !isCorrect(i.value, i.dataset.answer));
+      bestHint.textContent = firstMistake ? `Błąd przy ${rulers[Number(firstMistake.dataset.index)].dates}` : 'Brak błędów';
     }
 
-    function isCorrect(user, expected) {
-      return normalize(user) === normalize(expected);
-    }
-
-    function checkOne(index, revealAnswer = false) {
+    function checkOne(index, reveal = false) {
       const input = document.querySelector(`.answer[data-index="${index}"]`);
       const fb = document.getElementById(`fb-${index}`);
       const expected = input.dataset.answer;
@@ -637,63 +673,70 @@
       if (!user) {
         fb.textContent = 'Brak odpowiedzi';
         fb.className = 'feedback bad';
-        input.style.borderColor = 'rgba(239, 68, 68, 0.65)';
+        input.style.borderColor = 'rgba(239,68,68,0.65)';
+        input.style.boxShadow = '0 0 0 4px rgba(239,68,68,0.08)';
         return;
       }
 
       if (isCorrect(user, expected)) {
         fb.textContent = 'Dobrze';
         fb.className = 'feedback good';
-        input.style.borderColor = 'rgba(34, 197, 94, 0.7)';
+        input.style.borderColor = 'rgba(34,197,94,0.70)';
+        input.style.boxShadow = '0 0 0 4px rgba(34,197,94,0.08)';
       } else {
-        fb.textContent = revealAnswer ? `Źle. Poprawnie: ${expected}` : 'Źle';
+        fb.textContent = reveal ? `Źle. Poprawnie: ${expected}` : 'Źle';
         fb.className = 'feedback bad';
-        input.style.borderColor = 'rgba(239, 68, 68, 0.65)';
+        input.style.borderColor = 'rgba(239,68,68,0.65)';
+        input.style.boxShadow = '0 0 0 4px rgba(239,68,68,0.08)';
       }
       updateStats();
     }
 
     function checkAll() {
-      document.querySelectorAll('.answer').forEach((input) => checkOne(Number(input.dataset.index), true));
-      const score = [...document.querySelectorAll('.answer')].filter((i) => isCorrect(i.value, i.dataset.answer)).length;
+      document.querySelectorAll('.answer').forEach(i => checkOne(Number(i.dataset.index), true));
+      const score = [...document.querySelectorAll('.answer')].filter(i => isCorrect(i.value, i.dataset.answer)).length;
       summaryText.textContent = score === rulers.length
         ? 'Perfekcyjnie. Wszystko siedzi.'
-        : `Masz ${score}/${rulers.length}. W błędnych polach pojawiła się poprawna odpowiedź.`;
+        : `Masz ${score}/${rulers.length}. Poprawne odpowiedzi pojawiły się w błędnych polach.`;
     }
 
     function resetAll() {
-      document.querySelectorAll('.answer').forEach((input) => {
-        input.value = '';
-        input.style.borderColor = '';
+      document.querySelectorAll('.answer').forEach(i => {
+        i.value = '';
+        i.style.borderColor = '';
+        i.style.boxShadow = '';
       });
-      document.querySelectorAll('.feedback').forEach((fb) => {
+      document.querySelectorAll('.feedback').forEach(fb => {
         fb.textContent = '';
         fb.className = 'feedback';
       });
-      summaryText.textContent = 'Wpisz odpowiedzi i kliknij „Sprawdź wszystko”. Każda karta pokaże wynik od razu.';
+      summaryText.textContent = 'Wpisz odpowiedzi i kliknij „Sprawdź wszystko”. Poprawna odpowiedź ukaże się po sprawdzeniu.';
+      search.value = '';
+      document.querySelectorAll('.card').forEach(c => {
+        c.classList.remove('hidden', 'fade-out');
+      });
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('hidden'));
       updateStats();
     }
 
-    function applySearch() {
+    search.addEventListener('input', () => {
       const q = normalize(search.value);
-      document.querySelectorAll('.card').forEach(card => {
-        const match = !q || card.dataset.search.includes(q);
-        card.classList.toggle('hidden', !match);
-        card.classList.toggle('fade-out', q && !match);
+      document.querySelectorAll('.card').forEach(c => {
+        const match = !q || c.dataset.search.includes(q);
+        c.classList.toggle('hidden', !match);
+        c.classList.toggle('fade-out', q && !match);
       });
-      document.querySelectorAll('.section').forEach(section => {
-        const visibleCards = section.querySelectorAll('.card:not(.hidden)').length;
-        section.classList.toggle('hidden', visibleCards === 0);
+      document.querySelectorAll('.section').forEach(s => {
+        const visible = s.querySelectorAll('.card:not(.hidden)').length;
+        s.classList.toggle('hidden', visible === 0);
       });
-    }
+    });
 
     document.getElementById('btnCheck').addEventListener('click', checkAll);
     document.getElementById('btnReset').addEventListener('click', resetAll);
-    search.addEventListener('input', applySearch);
 
     render();
     updateStats();
   </script>
 </body>
 </html>
-
