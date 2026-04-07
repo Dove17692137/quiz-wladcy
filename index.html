@@ -628,7 +628,7 @@
       return normalize(user) === normalize(expected);
     }
 
-    function checkOne(index) {
+    function checkOne(index, revealAnswer = false) {
       const input = document.querySelector(`.answer[data-index="${index}"]`);
       const fb = document.getElementById(`fb-${index}`);
       const expected = input.dataset.answer;
@@ -646,7 +646,7 @@
         fb.className = 'feedback good';
         input.style.borderColor = 'rgba(34, 197, 94, 0.7)';
       } else {
-        fb.textContent = `Źle. Poprawnie: ${expected}`;
+        fb.textContent = revealAnswer ? `Źle. Poprawnie: ${expected}` : 'Źle';
         fb.className = 'feedback bad';
         input.style.borderColor = 'rgba(239, 68, 68, 0.65)';
       }
@@ -654,11 +654,11 @@
     }
 
     function checkAll() {
-      document.querySelectorAll('.answer').forEach((input) => checkOne(Number(input.dataset.index)));
+      document.querySelectorAll('.answer').forEach((input) => checkOne(Number(input.dataset.index), true));
       const score = [...document.querySelectorAll('.answer')].filter((i) => isCorrect(i.value, i.dataset.answer)).length;
       summaryText.textContent = score === rulers.length
         ? 'Perfekcyjnie. Wszystko siedzi.'
-        : `Masz ${score}/${rulers.length}. Kliknij w błędne pola i popraw, bez zmartwień.`;
+        : `Masz ${score}/${rulers.length}. W błędnych polach pojawiła się poprawna odpowiedź.`;
     }
 
     function resetAll() {
@@ -696,3 +696,4 @@
   </script>
 </body>
 </html>
+
